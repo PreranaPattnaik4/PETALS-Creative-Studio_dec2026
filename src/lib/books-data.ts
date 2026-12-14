@@ -1,9 +1,12 @@
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+export type BookLayoutType = 'illustrated' | 'picture' | 'reading';
+
 export interface StoryPage {
   pageNumber: number;
   chapterTitle: string;
   illustrationId: string;
+  illustrationUrl?: string;
   illustrationCaption: string;
   text: string;
 }
@@ -18,6 +21,7 @@ export interface BookItem {
   pages: string;
   isFree: boolean;
   hasFlipbook: boolean;
+  bookType?: BookLayoutType;
   description: string;
   fullSynopsis: string;
   excerpt: string;

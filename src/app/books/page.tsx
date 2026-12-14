@@ -9,11 +9,10 @@ import { FloatingPetals } from "@/components/Petals/FloatingPetals";
 import { FinalCTA } from "@/components/Petals/FinalCTA";
 import { BookShareButton } from "@/components/Petals/BookShareButton";
 import { SaveToLibraryButton } from "@/components/Petals/SaveToLibraryButton";
-import { FlipbookReader } from "@/components/Petals/FlipbookReader";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { BOOKS, FREE_BOOKS, getBookImage, type BookItem } from "@/lib/books-data";
+import { BOOKS, FREE_BOOKS, getBookImage } from "@/lib/books-data";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { 
@@ -73,7 +72,6 @@ function BooksContent() {
   const [filter, setFilter] = useState<'all' | 'free'>('all');
   const [selectedGenre, setSelectedGenre] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [activeFlipbook, setActiveFlipbook] = useState<BookItem | null>(null);
 
   useEffect(() => {
     setSearchQuery(initialQuery);
@@ -370,20 +368,12 @@ function BooksContent() {
                       </p>
 
                       <div className="flex items-center gap-2 pt-4">
-                        <Button 
-                          type="button"
-                          variant="default"
-                          size="sm"
-                          onClick={() => setActiveFlipbook(book)}
-                          className="flex-1 bg-rose-pink text-white hover:bg-rose-pink/90 rounded-xl shadow-md h-10 text-xs font-bold uppercase tracking-widest"
-                        >
-                          <BookOpen className="mr-1.5 w-3.5 h-3.5" /> Flipbook
-                        </Button>
                         <SaveToLibraryButton
                           bookId={book.id}
                           bookTitle={book.title}
-                          variant="icon"
-                          className="h-10 w-10 shrink-0"
+                          mode="add"
+                          variant="default"
+                          className="flex-1 rounded-xl shadow-md h-10 px-3 text-[11px] font-bold uppercase tracking-wider"
                         />
                         <BookShareButton
                           book={book}
@@ -412,17 +402,6 @@ function BooksContent() {
           </div>
         </section>
       </main>
-
-      {activeFlipbook && (
-        <FlipbookReader
-          book={activeFlipbook}
-          coverUrl={getBookImage(activeFlipbook.id).imageUrl}
-          open={Boolean(activeFlipbook)}
-          onOpenChange={(isOpen) => {
-            if (!isOpen) setActiveFlipbook(null);
-          }}
-        />
-      )}
 
       <Footer />
     </div>

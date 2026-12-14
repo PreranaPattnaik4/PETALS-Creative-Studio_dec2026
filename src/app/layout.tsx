@@ -2,6 +2,9 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { ScrollToTop } from '@/components/Petals/ScrollToTop';
 import { Toaster } from '@/components/ui/toaster';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { AuthProvider } from '@/components/AuthProvider';
+import { LibraryProvider } from '@/components/LibraryProvider';
 
 export const metadata: Metadata = {
   title: 'PETALS Creative Studio | Premium Fantasy Storytelling, Illustration & Animation Studio',
@@ -31,9 +34,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&display=swap" rel="stylesheet" crossOrigin="anonymous" />
       </head>
       <body className="font-body antialiased overflow-x-hidden" suppressHydrationWarning>
-        {children}
-        <ScrollToTop />
-        <Toaster />
+        <ErrorBoundary>
+          <AuthProvider>
+            <LibraryProvider>
+              {children}
+              <ScrollToTop />
+              <Toaster />
+            </LibraryProvider>
+          </AuthProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );

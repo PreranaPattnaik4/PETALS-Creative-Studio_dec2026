@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { FREE_BOOKS } from '@/lib/books-data';
 
-const STORAGE_KEY = 'petals-my-library-v1';
+const STORAGE_KEY = 'petals-my-library-v2';
 const SYNC_EVENT = 'petals-library-updated';
 
 export interface ReadingProgress {
@@ -17,7 +17,7 @@ interface LibraryState {
   progress: Record<string, ReadingProgress>;
 }
 
-const DEFAULT_SAVED_IDS = FREE_BOOKS.slice(0, 3).map((book) => book.id);
+const DEFAULT_SAVED_IDS: string[] = [];
 
 function readStoredLibrary(): LibraryState {
   if (typeof window === 'undefined') {
@@ -89,6 +89,20 @@ export function useLibrary() {
     [state.savedIds]
   );
 
+  const addBook = useCallback((bookId: string): boolean => {
+    const current = readStoredLibrary();
+    if (current.savedIds.includes(bookId)) {
+      return false;
+    }
+    const nextState: LibraryState = {
+      ...current,
+      savedIds: [bookId, ...current.savedIds],
+    };
+    writeStoredLibrary(nextState);
+    setState(nextState);
+    return true;
+  }, []);
+
   const toggleSave = useCallback((bookId: string): boolean => {
     const current = readStoredLibrary();
     const exists = current.savedIds.includes(bookId);
@@ -143,6 +157,7 @@ export function useLibrary() {
     savedIds: state.savedIds,
     progress: state.progress,
     isSaved,
+    addBook,
     toggleSave,
     saveAllFree,
     updateProgress,

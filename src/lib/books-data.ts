@@ -1,6 +1,7 @@
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export type BookLayoutType = 'illustrated' | 'picture' | 'reading';
+export type BookVisibility = 'published' | 'draft' | 'unpublished';
 
 export interface StoryPage {
   pageNumber: number;
@@ -15,6 +16,7 @@ export interface BookItem {
   id: string;
   title: string;
   subtitle: string;
+  author?: string;
   genre: string;
   rating: string;
   ageGroup: string;
@@ -22,6 +24,11 @@ export interface BookItem {
   isFree: boolean;
   hasFlipbook: boolean;
   bookType?: BookLayoutType;
+  visibility?: BookVisibility;
+  featured?: boolean;
+  coverUrl?: string;
+  coverImageId?: string;
+  categories?: string[];
   description: string;
   fullSynopsis: string;
   excerpt: string;
@@ -30,21 +37,32 @@ export interface BookItem {
   amazonUrl: string;
   whatsappUrl: string;
   storyPages: StoryPage[];
+  createdBy?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-const DEFAULT_WHATSAPP_URL = 'https://chat.whatsapp.com/LOI56PpgVYZ7MoM270xFhO';
+export const DEFAULT_AUTHOR = 'Prerana Pattnaik';
+export const DEFAULT_WHATSAPP_URL = 'https://chat.whatsapp.com/LOI56PpgVYZ7MoM270xFhO';
 
 export const BOOKS: BookItem[] = [
   {
     id: 'book-whispers',
     title: 'Beneath the Whispering Waves',
     subtitle: 'Book I of The Crystal Rose',
+    author: DEFAULT_AUTHOR,
     genre: 'Ocean Fantasy',
     rating: '4.9',
     ageGroup: 'Ages 8+',
     pages: '148 Pages',
     isFree: true,
     hasFlipbook: true,
+    bookType: 'illustrated',
+    visibility: 'published',
+    featured: true,
+    coverUrl: '',
+    coverImageId: 'book-whispers',
+    categories: ['Featured', 'Ocean Magic', 'Crystal Rose Series'],
     description:
       'Where the tides of memory meet the shimmering crystal waters, Alora uncovers a forgotten melody that binds land and sea.',
     fullSynopsis:
@@ -53,7 +71,7 @@ export const BOOKS: BookItem[] = [
       '“Listen closely when the silver tide retreats—every ripple remembers a kindness once spoken to the sea.”',
     themes: ['Ocean Magic', 'Courage & Empathy', 'Sisterhood', 'Crystal Rose Lore'],
     hashtags: ['PETALSStudio', 'CrystalRose', 'OceanFantasy', 'FantasyBooks', 'StorybookArt'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -90,12 +108,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-mermaids',
     title: 'Songs of the Shimmering Sea',
     subtitle: 'The Melodies of Alora',
+    author: DEFAULT_AUTHOR,
     genre: 'Mythology',
     rating: '4.8',
     ageGroup: 'Ages 6–12',
     pages: '124 Pages',
     isFree: true,
     hasFlipbook: true,
+    bookType: 'illustrated',
+    visibility: 'published',
+    featured: true,
+    coverUrl: '',
+    coverImageId: 'book-mermaids',
+    categories: ['Featured', 'Mermaid Tales', 'Mythology'],
     description:
       'Deep sea secrets revealed through the ancient songs of the mermaid guardians.',
     fullSynopsis:
@@ -104,7 +129,7 @@ export const BOOKS: BookItem[] = [
       '“A single gentle note sung in kindness can calm even the oldest storm beneath the waves.”',
     themes: ['Music & Wonder', 'Mermaid Lore', 'Healing', 'Friendship'],
     hashtags: ['PETALSStudio', 'MermaidStories', 'ShimmeringSea', 'IllustratedBooks', 'Bookstagram'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -141,12 +166,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-guardians',
     title: 'Guardians of Dream Petals',
     subtitle: 'Protectors of the Realm',
+    author: DEFAULT_AUTHOR,
     genre: 'Epic Fantasy',
     rating: '5.0',
     ageGroup: 'Ages 8+',
     pages: '164 Pages',
     isFree: true,
     hasFlipbook: true,
+    bookType: 'illustrated',
+    visibility: 'published',
+    featured: true,
+    coverUrl: '',
+    coverImageId: 'book-guardians',
+    categories: ['Featured', 'Crystal Rose Series', 'Bedtime Fantasy'],
     description:
       'The spectral protectors who watch over the sleeping world, weaving petals of light.',
     fullSynopsis:
@@ -155,7 +187,7 @@ export const BOOKS: BookItem[] = [
       '“Even the smallest petal of light is enough to guide a dreaming heart back home.”',
     themes: ['Bedtime Sanctuary', 'Light & Hope', 'Graceful Strength', 'Enchanted Kingdoms'],
     hashtags: ['PETALSStudio', 'DreamPetals', 'GentleFantasy', 'StorybookMagic', 'FantasyArt'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -192,12 +224,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-starlight',
     title: 'The Starlight Lantern',
     subtitle: 'A Journey of Hope',
+    author: DEFAULT_AUTHOR,
     genre: 'Adventure',
     rating: '4.7',
     ageGroup: 'Ages 6–10',
     pages: '112 Pages',
     isFree: true,
     hasFlipbook: true,
+    bookType: 'picture',
+    visibility: 'published',
+    featured: false,
+    coverUrl: '',
+    coverImageId: 'book-starlight',
+    categories: ['Picture Books', 'Stargazing', 'Hope'],
     description:
       "A young stargazer's journey to bring light back to the world using a magical lantern.",
     fullSynopsis:
@@ -206,7 +245,7 @@ export const BOOKS: BookItem[] = [
       '“Carry your wonder like a lantern—it shines brightest when the path ahead feels quiet and unknown.”',
     themes: ['Hope & Perseverance', 'Stargazing', 'Childhood Wonder', 'Gentle Adventure'],
     hashtags: ['PETALSStudio', 'StarlightLantern', 'ChildrensBooks', 'WhimsicalReads', 'BookLovers'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -243,12 +282,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-tea',
     title: 'The Midnight Tea Party',
     subtitle: 'A Whimsical Gathering',
+    author: DEFAULT_AUTHOR,
     genre: 'Gentle Fantasy',
     rating: '4.9',
     ageGroup: 'Ages 5–10',
     pages: '104 Pages',
     isFree: true,
     hasFlipbook: true,
+    bookType: 'picture',
+    visibility: 'published',
+    featured: false,
+    coverUrl: '',
+    coverImageId: 'book-tea',
+    categories: ['Picture Books', 'Cozy Tales', 'Friendship'],
     description:
       'Join the forest friends for a magical tea party under the velvet sky of the PETALS realm.',
     fullSynopsis:
@@ -257,7 +303,7 @@ export const BOOKS: BookItem[] = [
       '“There is always room for one more friend at the table beneath the silver willow.”',
     themes: ['Cozy Fantasy', 'Friendship', 'Hospitality', 'Woodland Magic'],
     hashtags: ['PETALSStudio', 'MidnightTeaParty', 'CozyFantasy', 'WatercolorArt', 'StorybookVibes'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -294,12 +340,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-kids-collection',
     title: 'The Enchanted Storybook',
     subtitle: 'A PETALS Collection for Kids',
+    author: DEFAULT_AUTHOR,
     genre: "Children's Fantasy",
     rating: '4.9',
     ageGroup: 'Ages 4–9',
     pages: '136 Pages',
     isFree: false,
     hasFlipbook: true,
+    bookType: 'illustrated',
+    visibility: 'published',
+    featured: true,
+    coverUrl: '',
+    coverImageId: 'book-kids-collection',
+    categories: ['Featured', 'Bedtime Keepsakes', 'Kids Collection'],
     description:
       'A specially curated collection of gentle fantasy tales designed for the youngest dreamers.',
     fullSynopsis:
@@ -308,7 +361,7 @@ export const BOOKS: BookItem[] = [
       '“Before you close your eyes tonight, remember: every dream begins as a tiny seed of kindness.”',
     themes: ['Bedtime Stories', 'Kindness', 'Family Keepsake', 'Imagination'],
     hashtags: ['PETALSStudio', 'KidsStorybook', 'BedtimeMagic', 'ParentingReads', 'IllustratedTales'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -338,12 +391,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-little-girl',
     title: 'Be a Little Girl',
     subtitle: 'Growing Up with Magic',
+    author: DEFAULT_AUTHOR,
     genre: 'Inspirational',
     rating: '4.8',
     ageGroup: 'All Ages',
     pages: '96 Pages',
     isFree: false,
     hasFlipbook: true,
+    bookType: 'picture',
+    visibility: 'published',
+    featured: false,
+    coverUrl: '',
+    coverImageId: 'book-little-girl',
+    categories: ['Inspirational', 'Picture Books', 'All Ages'],
     description:
       'A heartwarming story about the magic of childhood and the wonder of growing up.',
     fullSynopsis:
@@ -352,7 +412,7 @@ export const BOOKS: BookItem[] = [
       '“Never outgrow the quiet miracle of believing that flowers whisper back when you say hello.”',
     themes: ['Self-Belief', 'Emotional Growth', 'Nostalgia', 'Joyful Childhood'],
     hashtags: ['PETALSStudio', 'BeALittleGirl', 'InspirationalReads', 'HeartwarmingBooks', 'Bookish'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -382,12 +442,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-wind',
     title: 'Chronicles of the Wind-Whisperer',
     subtitle: 'Secrets of the Sky',
+    author: DEFAULT_AUTHOR,
     genre: 'Steampunk Fantasy',
     rating: '4.6',
     ageGroup: 'Ages 9+',
     pages: '176 Pages',
     isFree: false,
     hasFlipbook: true,
+    bookType: 'reading',
+    visibility: 'published',
+    featured: false,
+    coverUrl: '',
+    coverImageId: 'book-wind',
+    categories: ['Reading Books', 'Sky Fantasy', 'Middle Grade'],
     description:
       'Join the wind-whisperers on their journey through the floating isles of Aethelgard.',
     fullSynopsis:
@@ -396,7 +463,7 @@ export const BOOKS: BookItem[] = [
       '“Every breeze carries a story waiting for someone brave enough to unfurl their sails.”',
     themes: ['Sky Adventures', 'Discovery', 'Craftsmanship', 'Destiny'],
     hashtags: ['PETALSStudio', 'WindWhisperer', 'SkyFantasy', 'FantasyWorldbuilding', 'BookRecommendations'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -426,12 +493,19 @@ export const BOOKS: BookItem[] = [
     id: 'book-map',
     title: 'The Forgotten Map of Floria',
     subtitle: 'A Journey of Discovery',
+    author: DEFAULT_AUTHOR,
     genre: 'Exploration',
     rating: '4.7',
     ageGroup: 'Ages 8+',
     pages: '152 Pages',
     isFree: false,
     hasFlipbook: true,
+    bookType: 'reading',
+    visibility: 'published',
+    featured: false,
+    coverUrl: '',
+    coverImageId: 'book-map',
+    categories: ['Reading Books', 'Exploration', 'Adventure'],
     description:
       "Unlock the secrets of an ancient realm using a map that reacts to the heart's truest desires.",
     fullSynopsis:
@@ -440,7 +514,7 @@ export const BOOKS: BookItem[] = [
       '“Maps only show where roads once went; your heart reveals where wonder is waiting next.”',
     themes: ['Exploration', 'Ancient Lore', 'Friendship', 'Self-Discovery'],
     hashtags: ['PETALSStudio', 'ForgottenMapOfFloria', 'FantasyAdventure', 'EnchantedWorlds', 'ReadersOfInstagram'],
-    amazonUrl: 'https://www.amazon.com',
+    amazonUrl: '',
     whatsappUrl: DEFAULT_WHATSAPP_URL,
     storyPages: [
       {
@@ -470,14 +544,71 @@ export const BOOKS: BookItem[] = [
 
 export const FREE_BOOKS = BOOKS.filter((book) => book.isFree);
 
-export function getBookById(id: string): BookItem | undefined {
-  return BOOKS.find((book) => book.id === id);
+export function normalizeBookItem(book: BookItem): BookItem {
+  return {
+    ...book,
+    author: book.author?.trim() || DEFAULT_AUTHOR,
+    bookType: book.bookType || 'illustrated',
+    visibility: book.visibility || 'published',
+    featured: Boolean(book.featured),
+    coverUrl: book.coverUrl || '',
+    coverImageId: book.coverImageId || book.id,
+    categories: Array.isArray(book.categories) ? book.categories : [book.genre],
+    themes: Array.isArray(book.themes) ? book.themes : [],
+    hashtags: Array.isArray(book.hashtags) ? book.hashtags : [],
+    storyPages: Array.isArray(book.storyPages) ? book.storyPages : [],
+    amazonUrl: book.amazonUrl || '',
+    whatsappUrl: book.whatsappUrl || DEFAULT_WHATSAPP_URL,
+  };
 }
 
-export function getBookImage(id: string): { imageUrl: string; imageHint: string } {
+export function getBookById(id: string): BookItem | undefined {
+  const found = BOOKS.find((book) => book.id === id);
+  return found ? normalizeBookItem(found) : undefined;
+}
+
+export function getBookImage(
+  id: string,
+  explicitCoverUrl?: string
+): { imageUrl: string; imageHint: string } {
+  if (explicitCoverUrl && explicitCoverUrl.trim().length > 0) {
+    return {
+      imageUrl: explicitCoverUrl.trim(),
+      imageHint: 'storybook cover',
+    };
+  }
   const found = PlaceHolderImages.find((img) => img.id === id);
   return {
     imageUrl: found?.imageUrl || '',
     imageHint: found?.imageHint || 'storybook illustration',
   };
 }
+
+export function hasVerifiedAmazonUrl(url?: string): boolean {
+  if (!url) return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  try {
+    const parsed = new URL(trimmed);
+    const protocolOk = parsed.protocol === 'https:' || parsed.protocol === 'http:';
+    const hostOk =
+      parsed.hostname.includes('amazon.') || parsed.hostname.includes('amzn.');
+    const hasSpecificProductPath = parsed.pathname.replace(/\//g, '').length > 0;
+    return protocolOk && hostOk && hasSpecificProductPath;
+  } catch {
+    return false;
+  }
+}
+
+export function getBookTypeLabel(bookType?: BookLayoutType): string {
+  switch (bookType) {
+    case 'picture':
+      return 'Picture Book';
+    case 'reading':
+      return 'Reading Book';
+    case 'illustrated':
+    default:
+      return 'Illustrated Storybook';
+  }
+}
+

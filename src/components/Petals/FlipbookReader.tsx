@@ -24,7 +24,7 @@ import {
   Expand,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { getBookImage, type BookItem, type StoryPage } from '@/lib/books-data';
+import { getBookImage, hasVerifiedAmazonUrl, type BookItem, type StoryPage } from '@/lib/books-data';
 import { useLibrary } from '@/hooks/use-library';
 import { SaveToLibraryButton } from '@/components/Petals/SaveToLibraryButton';
 import { BookShareButton } from '@/components/Petals/BookShareButton';
@@ -738,6 +738,7 @@ export function FlipbookReader({
           <SaveToLibraryButton
             bookId={book.id}
             bookTitle={book.title}
+            book={book}
             variant="icon"
             className="h-9 w-9 sm:h-10 sm:w-10 rounded-full"
           />
@@ -1444,6 +1445,7 @@ export function FlipbookReader({
                           <SaveToLibraryButton
                             bookId={book.id}
                             bookTitle={book.title}
+                            book={book}
                             variant="outline"
                           />
                           <BookShareButton
@@ -1463,7 +1465,7 @@ export function FlipbookReader({
                               <Library className="w-4 h-4 mr-1.5" /> Back to My Library
                             </Link>
                           </Button>
-                          {!book.isFree && (
+                          {!book.isFree && hasVerifiedAmazonUrl(book.amazonUrl) && (
                             <Button
                               asChild
                               variant="link"
@@ -1474,7 +1476,7 @@ export function FlipbookReader({
                                 target="_blank"
                                 rel="noopener noreferrer"
                               >
-                                <ShoppingBag className="w-4 h-4 mr-1.5" /> Full Edition
+                                <ShoppingBag className="w-4 h-4 mr-1.5" /> Order on Amazon
                               </a>
                             </Button>
                           )}

@@ -5,7 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, BookOpen, Search, Sparkles, X } from 'lucide-react';
-import { BOOKS, getBookImage } from '@/lib/books-data';
+import { getBookImage } from '@/lib/books-data';
+import { usePublishedBooks } from '@/hooks/use-books-catalog';
 import { cn } from '@/lib/utils';
 
 interface NavBookSearchProps {
@@ -22,6 +23,7 @@ export function NavBookSearch({
   align = 'right',
 }: NavBookSearchProps) {
   const router = useRouter();
+  const { books } = usePublishedBooks();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -29,21 +31,22 @@ export function NavBookSearch({
   const resolvedInputRef = externalInputRef ?? internalInputRef;
 
   const genres = useMemo(
-    () => Array.from(new Set(BOOKS.map((book) => book.genre))),
-    []
+    () => Array.from(new Set(books.map((book) => book.genre))),
+    [books]
   );
 
   const trimmedQuery = query.trim();
   const matches = useMemo(() => {
     if (!trimmedQuery) return [];
     const q = trimmedQuery.toLowerCase();
-    return BOOKS.filter(
+    return books.filter(
       (book) =>
         book.title.toLowerCase().includes(q) ||
         book.genre.toLowerCase().includes(q) ||
-        book.subtitle.toLowerCase().includes(q)
+        book.subtitle.toLowerCase().includes(q) ||
+        (book.author || '').toLowerCase().includes(q)
     );
-  }, [trimmedQuery]);
+  }, [books, trimmedQuery]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -154,7 +157,7 @@ export function NavBookSearch({
                 }}
                 className="flex items-center justify-between pt-2 border-t border-rose-pink/10 text-[11px] font-bold uppercase tracking-widest text-rose-pink hover:underline"
               >
-                <span>Browse All {BOOKS.length} Books</span>
+                <span>Browse All {books.length} Books</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -169,7 +172,7 @@ export function NavBookSearch({
 
               <div className="max-h-72 overflow-y-auto space-y-1 pr-0.5">
                 {matches.slice(0, 6).map((book) => {
-                  const cover = getBookImage(book.id);
+                  const cover = getBookImage(book.coverImageId || book.id, book.coverUrl);
                   return (
                     <Link
                       key={book.id}
@@ -177,12 +180,13 @@ export function NavBookSearch({
                       onClick={handleSelectBook}
                       className="flex items-center gap-3 p-2 rounded-2xl hover:bg-rose-pink/10 transition-colors group"
                     >
-                      <div className="relative w-10 h-14 rounded-lg overflow-hidden shrink-0 border border-rose-pink/15 shadow-sm">
+                      <div className="relative w-10 h-14 rounded-lg overflow-hidden shrink-0 border border-rose-pink/15 shadow-sm bg-rose-pink/5">
                         {cover.imageUrl && (
                           <Image
                             src={cover.imageUrl}
                             alt={book.title}
                             fill
+                            unoptimized={Boolean(book.coverUrl)}
                             className="object-cover"
                           />
                         )}
@@ -196,10 +200,10 @@ export function NavBookSearch({
                           <span className="text-muted-foreground/60">•</span>
                           <span
                             className={
-                              book.isFree ? 'text-emerald-700' : 'text-muted-foreground'
+                              book.isFree ? 'text-emerald-700' : 'text-amber-700'
                             }
                           >
-                            {book.isFree ? 'Free Edition' : 'Sample'}
+                            {book.isFree ? 'Free' : 'Premium'}
                           </span>
                         </div>
                       </div>
@@ -217,7 +221,7 @@ export function NavBookSearch({
                 }}
                 className="flex items-center justify-between px-2 pt-2 pb-1 border-t border-rose-pink/10 text-[11px] font-bold uppercase tracking-widest text-rose-pink hover:underline"
               >
-                <span>View All Results in Library</span>
+                <span>View All Results in Books</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

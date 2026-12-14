@@ -1,5 +1,6 @@
 "use client";
 
+import Link from 'next/link';
 import { Bookmark, BookmarkCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useLibrary } from '@/hooks/use-library';
@@ -10,6 +11,7 @@ interface SaveToLibraryButtonProps {
   bookId: string;
   bookTitle: string;
   variant?: 'default' | 'outline' | 'icon';
+  mode?: 'toggle' | 'add';
   className?: string;
 }
 
@@ -17,20 +19,32 @@ export function SaveToLibraryButton({
   bookId,
   bookTitle,
   variant = 'outline',
+  mode = 'toggle',
   className,
 }: SaveToLibraryButtonProps) {
-  const { hydrated, isSaved, toggleSave } = useLibrary();
+  const { hydrated, isSaved, addBook, toggleSave } = useLibrary();
   const { toast } = useToast();
 
   const saved = hydrated && isSaved(bookId);
 
   const handleClick = () => {
+    if (mode === 'add') {
+      const added = addBook(bookId);
+      if (added) {
+        toast({
+          title: 'Added to My Library',
+          description: `"${bookTitle}" is now in your Complimentary Reader Collection on My Library.`,
+        });
+      }
+      return;
+    }
+
     const nowSaved = toggleSave(bookId);
     toast({
-      title: nowSaved ? 'Saved to My Library' : 'Removed from My Library',
+      title: nowSaved ? 'Added to My Library' : 'Removed from My Library',
       description: nowSaved
-        ? `"${bookTitle}" is now waiting on your personal shelf.`
-        : `"${bookTitle}" has been removed from your shelf.`,
+        ? `"${bookTitle}" is now waiting in your Complimentary Reader Collection.`
+        : `"${bookTitle}" has been removed from your library.`,
     });
   };
 
@@ -41,8 +55,12 @@ export function SaveToLibraryButton({
         variant="outline"
         size="icon"
         onClick={handleClick}
-        aria-label={saved ? `Remove ${bookTitle} from My Library` : `Save ${bookTitle} to My Library`}
-        title={saved ? 'Saved in My Library' : 'Save to My Library'}
+        aria-label={
+          saved
+            ? `Remove ${bookTitle} from My Library`
+            : `Add ${bookTitle} to My Library`
+        }
+        title={saved ? 'In My Library (click to remove)' : 'Add to My Library'}
         className={cn(
           'rounded-xl transition-all',
           saved
@@ -51,7 +69,28 @@ export function SaveToLibraryButton({
           className
         )}
       >
-        {saved ? <BookmarkCheck className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
+        {saved ? (
+          <BookmarkCheck className="w-4 h-4" />
+        ) : (
+          <Bookmark className="w-4 h-4" />
+        )}
+      </Button>
+    );
+  }
+
+  if (mode === 'add' && saved) {
+    return (
+      <Button
+        asChild
+        variant="default"
+        className={cn(
+          'rounded-xl px-4 h-10 text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all whitespace-nowrap',
+          className
+        )}
+      >
+        <Link href="/library">
+          <BookmarkCheck className="mr-1.5 w-3.5 h-3.5 shrink-0" /> In My Library
+        </Link>
       </Button>
     );
   }
@@ -62,20 +101,22 @@ export function SaveToLibraryButton({
       variant={saved ? 'default' : variant}
       onClick={handleClick}
       className={cn(
-        'rounded-full px-8 h-12 text-xs font-bold uppercase tracking-widest transition-all',
+        'rounded-full px-6 h-12 text-xs font-bold uppercase tracking-widest transition-all whitespace-nowrap',
         saved
           ? 'bg-rose-pink text-white hover:bg-rose-pink/90 shadow-lg shadow-rose-pink/20'
-          : 'border-rose-pink/40 text-rose-pink hover:bg-rose-pink hover:text-white',
+          : variant === 'default'
+            ? 'bg-rose-pink text-white hover:bg-rose-pink/90 shadow-md'
+            : 'border-rose-pink/40 text-rose-pink hover:bg-rose-pink hover:text-white',
         className
       )}
     >
       {saved ? (
         <>
-          <BookmarkCheck className="mr-2 w-4 h-4" /> In My Library
+          <BookmarkCheck className="mr-1.5 w-4 h-4 shrink-0" /> In My Library
         </>
       ) : (
         <>
-          <Bookmark className="mr-2 w-4 h-4" /> Save to Library
+          <Bookmark className="mr-1.5 w-4 h-4 shrink-0" /> Add to My Library
         </>
       )}
     </Button>

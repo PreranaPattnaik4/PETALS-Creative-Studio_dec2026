@@ -290,13 +290,13 @@ export default function LibraryPage() {
                   value="free"
                   className="rounded-full px-6 py-3 text-xs font-bold uppercase tracking-widest data-[state=active]:bg-rose-pink data-[state=active]:text-white"
                 >
-                  <Gift className="w-4 h-4 mr-2" /> Free Collections ({FREE_BOOKS.length})
+                  <Gift className="w-4 h-4 mr-2" /> Complimentary Collection ({hydrated ? savedBooks.length : 0})
                 </TabsTrigger>
                 <TabsTrigger
                   value="saved"
                   className="rounded-full px-6 py-3 text-xs font-bold uppercase tracking-widest data-[state=active]:bg-rose-pink data-[state=active]:text-white"
                 >
-                  <Library className="w-4 h-4 mr-2" /> My Saved Shelf ({hydrated ? savedBooks.length : 0})
+                  <Library className="w-4 h-4 mr-2" /> All Free Editions ({FREE_BOOKS.length})
                 </TabsTrigger>
                 <TabsTrigger
                   value="illustrated"
@@ -307,23 +307,16 @@ export default function LibraryPage() {
               </TabsList>
             </div>
 
-            {/* Free Collections Tab */}
+            {/* Complimentary Reader Collection Tab (populated via Add to My Library) */}
             <TabsContent value="free" className="space-y-8">
               <div className="text-center space-y-2 max-w-2xl mx-auto">
                 <h2 className="font-headline text-3xl md:text-4xl text-foreground">
                   Complimentary Reader Collection
                 </h2>
                 <p className="font-headline italic text-lg text-muted-foreground">
-                  Enjoy full multi-spread illustrated stories and interactive flipbooks completely free.
+                  Books you add from our Books catalog appear here ready to read in the interactive flipbook reader.
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-                {FREE_BOOKS.map((book, idx) => renderBookCard(book, idx))}
-              </div>
-            </TabsContent>
-
-            {/* Saved Shelf Tab */}
-            <TabsContent value="saved" className="space-y-8">
               {!hydrated ? (
                 <div className="text-center py-16 text-muted-foreground font-headline italic text-xl">
                   Opening your enchanted bookshelf...
@@ -333,26 +326,26 @@ export default function LibraryPage() {
                   <div className="w-16 h-16 rounded-full bg-rose-pink/10 text-rose-pink flex items-center justify-center mx-auto">
                     <Library className="w-8 h-8" />
                   </div>
-                  <h2 className="font-headline text-3xl text-foreground">
-                    Your Shelf Is Waiting for Stories
-                  </h2>
+                  <h3 className="font-headline text-3xl text-foreground">
+                    Your Collection Is Waiting for Stories
+                  </h3>
                   <p className="font-headline italic text-lg text-muted-foreground">
-                    Save any book from our Free Collection or Book Library to keep it close for bedtime reading.
+                    Click &ldquo;Add to My Library&rdquo; on any book in the Books page to add it straight into your Complimentary Reader Collection.
                   </p>
                   <div className="flex flex-wrap justify-center gap-4">
                     <Button
-                      type="button"
-                      onClick={handleSaveAllFree}
+                      asChild
                       className="bg-rose-pink text-white rounded-full px-8 h-12 text-xs font-bold uppercase tracking-widest"
                     >
-                      <Gift className="mr-2 w-4 h-4" /> Add Free Collection
+                      <Link href="/books">Browse Books</Link>
                     </Button>
                     <Button
-                      asChild
+                      type="button"
                       variant="outline"
+                      onClick={handleSaveAllFree}
                       className="rounded-full px-8 h-12 border-rose-pink text-rose-pink text-xs font-bold uppercase tracking-widest"
                     >
-                      <Link href="/books">Browse All Books</Link>
+                      <Gift className="mr-2 w-4 h-4" /> Add All Free Stories
                     </Button>
                   </div>
                 </div>
@@ -361,6 +354,21 @@ export default function LibraryPage() {
                   {savedBooks.map((book, idx) => renderBookCard(book, idx))}
                 </div>
               )}
+            </TabsContent>
+
+            {/* All Free Editions Tab */}
+            <TabsContent value="saved" className="space-y-8">
+              <div className="text-center space-y-2 max-w-2xl mx-auto">
+                <h2 className="font-headline text-3xl md:text-4xl text-foreground">
+                  Complete Free Stories Catalog
+                </h2>
+                <p className="font-headline italic text-lg text-muted-foreground">
+                  Browse every complimentary illustrated story and interactive flipbook available at PETALS.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                {FREE_BOOKS.map((book, idx) => renderBookCard(book, idx))}
+              </div>
             </TabsContent>
 
             {/* Illustrated Stories Tab */}

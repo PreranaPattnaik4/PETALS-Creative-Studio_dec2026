@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 import { BOOKS, getBookById, getBookImage } from '@/lib/books-data';
 import { BookDetailClient } from '@/components/Petals/BookDetailClient';
 
@@ -17,11 +16,12 @@ export async function generateMetadata({ params }: BookPageProps): Promise<Metad
 
   if (!book) {
     return {
-      title: 'Book Not Found | PETALS Creative Studio',
+      title: 'Storybook | PETALS Creative Studio',
+      description: 'Discover original stories and illustrated flipbooks from PETALS Creative Studio.',
     };
   }
 
-  const { imageUrl } = getBookImage(book.id);
+  const { imageUrl } = getBookImage(book.coverImageId || book.id, book.coverUrl);
 
   return {
     title: `${book.title} | PETALS Creative Studio`,
@@ -36,13 +36,7 @@ export async function generateMetadata({ params }: BookPageProps): Promise<Metad
 
 export default async function BookDetailPage({ params }: BookPageProps) {
   const { id } = await params;
-  const book = getBookById(id);
+  const book = getBookById(id) || null;
 
-  if (!book) {
-    notFound();
-  }
-
-  const { imageUrl, imageHint } = getBookImage(book.id);
-
-  return <BookDetailClient book={book} imageUrl={imageUrl} imageHint={imageHint} />;
+  return <BookDetailClient bookId={id} initialBook={book} />;
 }

@@ -64,7 +64,7 @@ export function Footer() {
               <li><Link href="/library" className="hover:text-white transition-colors">My Library &amp; Free Books</Link></li>
               <li><Link href="/videos" className="hover:text-white transition-colors">Animations</Link></li>
               <li><Link href="/creator" className="hover:text-white transition-colors">Creator Studio</Link></li>
-              <li><Link href="/gallery" className="hover:text-white transition-colors">Art Gallery</Link></li>
+              <li><Link href="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
             </ul>
           </div>
 

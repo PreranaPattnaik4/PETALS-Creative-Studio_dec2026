@@ -18,7 +18,6 @@ export function SidebarNav() {
     { name: 'My Library', href: '/library' },
     { name: 'Videos', href: '/videos' },
     { name: 'Creator Studio', href: '/creator' },
-    { name: 'Gallery', href: '/gallery' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];

@@ -30,7 +30,6 @@ export function Navbar() {
     { name: 'My Library', href: '/library', icon: Library, badge: hydrated && savedIds.length > 0 ? savedIds.length : undefined },
     { name: 'Videos', href: '/videos' },
     { name: 'Creator Studio', href: '/creator', icon: Wand2 },
-    { name: 'Gallery', href: '/gallery' },
     { name: 'About', href: '/about' },
   ];
 
@@ -61,18 +60,18 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Links & Book Search */}
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6 min-w-0">
-          <div className="flex items-center gap-4 xl:gap-5">
+        <div className="hidden lg:flex items-center gap-3.5 xl:gap-6 min-w-0">
+          <div className="flex items-center gap-3.5 xl:gap-5">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
-                className={`whitespace-nowrap text-[11px] xl:text-xs font-bold uppercase tracking-wider xl:tracking-widest hover:text-rose-pink transition-colors flex items-center gap-1.5 ${link.name === 'Creator Studio' || link.name === 'My Library' ? 'text-rose-pink' : 'text-foreground/80'}`}
+                className={`whitespace-nowrap text-[13px] xl:text-sm font-bold uppercase tracking-wide xl:tracking-wider hover:text-rose-pink transition-colors flex items-center gap-1.5 ${link.name === 'Creator Studio' || link.name === 'My Library' ? 'text-rose-pink' : 'text-foreground/80'}`}
               >
-                {link.icon && <link.icon className="w-3.5 h-3.5 shrink-0" />}
+                {link.icon && <link.icon className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />}
                 {link.name}
                 {link.badge !== undefined && (
-                  <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-pink/15 text-rose-pink text-[10px] font-bold leading-none">
+                  <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-pink/15 text-rose-pink text-[11px] font-bold leading-none">
                     {link.badge}
                   </span>
                 )}
@@ -80,14 +79,14 @@ export function Navbar() {
             ))}
           </div>
 
-          <NavBookSearch className="w-44 xl:w-56 shrink-0" />
+          <NavBookSearch className="w-36 xl:w-52 shrink-0" />
           
           {/* Get in Touch Tab with Community & Social Sub-menu */}
           <div className="relative group/contact shrink-0">
-            <Button asChild size="sm" className="bg-rose-pink text-white hover:bg-rose-pink/90 rounded-full px-4 xl:px-5 h-9 text-[11px] font-bold uppercase tracking-widest shadow-lg shadow-rose-pink/20 whitespace-nowrap">
+            <Button asChild size="sm" className="bg-rose-pink text-white hover:bg-rose-pink/90 rounded-full px-4 xl:px-5 h-9 xl:h-10 text-xs xl:text-[13px] font-bold uppercase tracking-wider shadow-lg shadow-rose-pink/20 whitespace-nowrap">
               <Link href="/contact" className="flex items-center gap-1.5">
                 Get in Touch
-                <ChevronDown className="w-3.5 h-3.5 opacity-80 transition-transform group-hover/contact:rotate-180" />
+                <ChevronDown className="w-3.5 h-3.5 xl:w-4 xl:h-4 opacity-80 transition-transform group-hover/contact:rotate-180" />
               </Link>
             </Button>
 
@@ -162,7 +161,7 @@ export function Navbar() {
                   key={link.name} 
                   href={link.href} 
                   onClick={() => setIsOpen(false)}
-                  className="text-lg font-headline font-bold hover:text-rose-pink flex items-center justify-center gap-2"
+                  className="text-xl font-headline font-bold hover:text-rose-pink flex items-center justify-center gap-2"
                 >
                   {link.icon && <link.icon className="w-5 h-5" />}
                   {link.name}

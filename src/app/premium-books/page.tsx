@@ -28,6 +28,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
   PREMIUM_BOOKS,
   FREE_BOOKS,
+  BOOKS,
   getBookImage,
   getBookTypeLabel,
   hasVerifiedAmazonUrl,
@@ -44,6 +45,8 @@ const featuredTaleSisters = {
 export default function PremiumBooksPage() {
   const [selectedGenre, setSelectedGenre] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const canvaCompositeHeroUrl = PlaceHolderImages.find((img) => img.id === "canva_composite_hero_collage")?.imageUrl || "";
 
   const genres = useMemo(
     () => ["All", ...Array.from(new Set(PREMIUM_BOOKS.map((book) => book.genre)))],
@@ -70,8 +73,8 @@ export default function PremiumBooksPage() {
       <FloatingPetals />
       <Navbar />
 
-      <main className="relative pt-36 pb-28">
-        <div className="container mx-auto px-6 md:px-12 max-w-7xl space-y-14">
+      <main className="relative pt-32 pb-28">
+        <div className="container mx-auto px-6 md:px-12 max-w-7xl space-y-16">
           {/* Breadcrumb */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Button
@@ -95,30 +98,71 @@ export default function PremiumBooksPage() {
             </Button>
           </div>
 
-          {/* Hero */}
+          {/* Premium Split-Screen Hero inspired by UIFry (90vh - 100vh) */}
           <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass-morphism rounded-[3rem] p-8 md:p-14 border border-amber-200/70 shadow-2xl text-center space-y-6 relative overflow-hidden"
+            className="min-h-[88vh] lg:min-h-[92vh] rounded-[3.5rem] bg-gradient-to-br from-[#FAF6F0] via-[#F3EFEA] to-[#EAE3DC] border border-amber-300/40 shadow-2xl p-8 md:p-16 lg:p-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative overflow-hidden"
           >
-            <div className="absolute -top-20 -right-20 w-72 h-72 bg-amber-300/20 blur-[100px] rounded-full pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-rose-pink/15 blur-[100px] rounded-full pointer-events-none" />
+            <div className="absolute -top-32 -left-32 w-96 h-96 bg-amber-300/20 blur-[130px] rounded-full pointer-events-none" />
+            <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-rose-pink/15 blur-[130px] rounded-full pointer-events-none" />
 
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-100/90 text-amber-800 text-[10px] font-bold uppercase tracking-[0.3em] border border-amber-300/70">
-              <Crown className="w-3.5 h-3.5" /> PETALS Collector Editions
+            {/* Left Side: Branding, Title, Description & CTA */}
+            <div className="lg:col-span-5 space-y-7 relative z-10 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-200/90 text-amber-900 text-xs font-extrabold uppercase tracking-[0.3em] border border-amber-300/80 shadow-sm mx-auto lg:mx-0">
+                <Crown className="w-4 h-4" /> PETALS PREMIUM BOOKS
+              </div>
+
+              <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl text-foreground leading-[1.15]">
+                Discover Stories <span className="italic text-rose-pink block sm:inline">Beyond Imagination.</span>
+              </h1>
+
+              <p className="text-lg md:text-xl text-muted-foreground font-headline italic leading-relaxed max-w-xl mx-auto lg:mx-0">
+                Explore our keepsake illustrated storybooks, inspirational family classics, and sweeping middle-grade adventures crafted to treasure forever in every home.
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <Button
+                  asChild
+                  className="bg-rose-pink text-white hover:bg-rose-pink/90 rounded-full px-9 h-14 text-xs font-extrabold uppercase tracking-widest shadow-xl shadow-rose-pink/25"
+                >
+                  <Link href="#book-catalog">
+                    <BookOpen className="mr-2.5 w-4 h-4" /> Explore Books <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="rounded-full px-8 h-14 border-amber-300/80 text-amber-900 hover:bg-amber-100 text-xs font-extrabold uppercase tracking-widest bg-white/60 backdrop-blur-sm"
+                >
+                  <Link href="/library">My Library</Link>
+                </Button>
+              </div>
             </div>
 
-            <h1 className="font-headline text-4xl sm:text-5xl md:text-7xl text-foreground leading-tight max-w-4xl mx-auto">
-              PETALS <span className="italic text-rose-pink">Premium Books</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-muted-foreground font-headline italic leading-relaxed max-w-3xl mx-auto">
-              Explore our keepsake illustrated storybooks, inspirational family classics, and sweeping middle-grade adventures crafted to treasure forever.
-            </p>
+            {/* Right Side: Canva Composition Composite Image */}
+            <div className="lg:col-span-7 relative flex items-center justify-center w-full h-[450px] sm:h-[550px] lg:h-[640px]">
+              <div className="relative w-full h-full max-w-[720px] rounded-[2.5rem] overflow-hidden shadow-[0_30px_90px_-20px_rgba(166,123,91,0.35)] border-4 border-white/90 bg-[#F4EFEB]">
+                {canvaCompositeHeroUrl ? (
+                  <Image
+                    src={canvaCompositeHeroUrl}
+                    alt="PETALS An Illustrated Collection - Premium Books Collage"
+                    fill
+                    priority
+                    className="object-contain p-2 sm:p-4"
+                    data-ai-hint="composite book covers collage"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground font-headline italic">
+                    Loading Composition...
+                  </div>
+                )}
+              </div>
+            </div>
           </motion.section>
 
           {/* Search & Genre Filters */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-3xl bg-white/70 backdrop-blur-md border border-rose-pink/15 shadow-sm">
+          <div id="book-catalog" className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-3xl bg-white/70 backdrop-blur-md border border-rose-pink/15 shadow-sm scroll-mt-28">
             <div className="relative w-full md:w-80">
               <Search className="w-4 h-4 text-rose-pink/70 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input

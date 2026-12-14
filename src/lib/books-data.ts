@@ -543,6 +543,7 @@ export const BOOKS: BookItem[] = [
 ];
 
 export const FREE_BOOKS = BOOKS.filter((book) => book.isFree);
+export const PREMIUM_BOOKS = BOOKS.filter((book) => !book.isFree);
 
 export function normalizeBookItem(book: BookItem): BookItem {
   return {

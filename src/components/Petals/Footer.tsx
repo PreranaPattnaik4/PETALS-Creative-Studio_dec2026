@@ -61,6 +61,7 @@ export function Footer() {
             <h4 className="font-headline text-xl mb-10 text-rose-pink">Explore</h4>
             <ul className="space-y-6 text-xs font-bold uppercase tracking-widest text-white/60">
               <li><Link href="/books" className="hover:text-white transition-colors">Book Library</Link></li>
+              <li><Link href="/premium-books" className="hover:text-white transition-colors">Premium Books</Link></li>
               <li><Link href="/library" className="hover:text-white transition-colors">My Library &amp; Free Books</Link></li>
               <li><Link href="/videos" className="hover:text-white transition-colors">Animations</Link></li>
               <li><Link href="/creator" className="hover:text-white transition-colors">Creator Studio</Link></li>

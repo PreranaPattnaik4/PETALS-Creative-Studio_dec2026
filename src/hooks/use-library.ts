@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from 'react';
-import { FREE_BOOKS } from '@/lib/books-data';
+import { FREE_BOOKS, type BookItem } from '@/lib/books-data';
 
 const STORAGE_KEY = 'petals-my-library-v2';
 const SYNC_EVENT = 'petals-library-updated';
@@ -89,6 +89,11 @@ export function useLibrary() {
     [state.savedIds]
   );
 
+  const hasDigitalAccess = useCallback((book: BookItem): boolean => {
+    if (!book.hasFlipbook) return false;
+    return Boolean(book.isFree);
+  }, []);
+
   const addBook = useCallback((bookId: string): boolean => {
     const current = readStoredLibrary();
     if (current.savedIds.includes(bookId)) {
@@ -119,10 +124,10 @@ export function useLibrary() {
     return !exists;
   }, []);
 
-  const saveAllFree = useCallback(() => {
+  const saveAllFree = useCallback((booksToSave: BookItem[] = FREE_BOOKS) => {
     const current = readStoredLibrary();
     const merged = Array.from(
-      new Set([...FREE_BOOKS.map((b) => b.id), ...current.savedIds])
+      new Set([...booksToSave.map((b) => b.id), ...current.savedIds])
     );
     const nextState: LibraryState = {
       ...current,
@@ -157,6 +162,7 @@ export function useLibrary() {
     savedIds: state.savedIds,
     progress: state.progress,
     isSaved,
+    hasDigitalAccess,
     addBook,
     toggleSave,
     saveAllFree,

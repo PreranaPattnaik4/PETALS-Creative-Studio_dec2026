@@ -6,12 +6,14 @@ import { Button } from '@/components/ui/button';
 import { useLibrary } from '@/hooks/use-library';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import type { BookItem } from '@/lib/books-data';
 
 interface SaveToLibraryButtonProps {
   bookId: string;
   bookTitle: string;
+  book?: BookItem;
   variant?: 'default' | 'outline' | 'icon';
-  mode?: 'toggle' | 'add';
+  mode?: 'toggle' | 'add' | 'add-or-view';
   className?: string;
 }
 
@@ -26,9 +28,10 @@ export function SaveToLibraryButton({
   const { toast } = useToast();
 
   const saved = hydrated && isSaved(bookId);
+  const isAddMode = mode === 'add' || mode === 'add-or-view';
 
   const handleClick = () => {
-    if (mode === 'add') {
+    if (isAddMode) {
       const added = addBook(bookId);
       if (added) {
         toast({
@@ -78,7 +81,7 @@ export function SaveToLibraryButton({
     );
   }
 
-  if (mode === 'add' && saved) {
+  if (isAddMode && saved) {
     return (
       <Button
         asChild

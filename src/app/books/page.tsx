@@ -11,10 +11,8 @@ import { BookShareButton } from "@/components/Petals/BookShareButton";
 import { SaveToLibraryButton } from "@/components/Petals/SaveToLibraryButton";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { BOOKS, FREE_BOOKS, getBookImage } from "@/lib/books-data";
+import { BOOKS, FREE_BOOKS, PREMIUM_BOOKS, getBookImage, hasVerifiedAmazonUrl } from "@/lib/books-data";
 import { motion } from "framer-motion";
-import { Dialog, DialogContent, DialogTrigger, DialogTitle } from "@/components/ui/dialog";
 import { 
   ShoppingBag, 
   Star, 
@@ -28,7 +26,8 @@ import {
   Gift,
   Library,
   Search,
-  X
+  X,
+  Crown
 } from "lucide-react";
 
 const ButterflyIcon = ({ className }: { className?: string }) => (
@@ -56,14 +55,6 @@ const featureCards = [
   { icon: ButterflyIcon, text: "Beautiful Fantasy World" },
   { icon: Gem, text: "Themes of Healing & Forgiveness" },
 ];
-
-const featuredTaleSisters = {
-  id: "featured-sisters", 
-  category: "Featured Tale", 
-  url: PlaceHolderImages.find(img => img.id === 'gallery-sisters')?.imageUrl || "", 
-  title: "The Bond of Two Hearts: RoseBella & Lunaria",
-  description: `RoseBella and Lunaria were sisters who shared more than just blood; they shared a destiny that would change their kingdom forever. Together, they navigated a world that feared what it could not understand.`
-};
 
 function BooksContent() {
   const searchParams = useSearchParams();
@@ -140,57 +131,187 @@ function BooksContent() {
           </div>
         </section>
 
-        {/* Big Featured Card: RoseBella & Lunaria */}
-        <section className="py-24 relative overflow-hidden bg-white/30">
-          <div className="container mx-auto px-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="group relative"
-            >
-              <div className="absolute inset-0 bg-rose-pink/10 blur-[100px] rounded-full scale-110 opacity-30 group-hover:opacity-50 transition-opacity" />
-              <div className="relative glass-morphism rounded-[4rem] overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 border border-white/40 shadow-2xl">
-                <div className="lg:col-span-7 relative h-[400px] lg:h-[600px] overflow-hidden">
-                  <Image
-                    src={featuredTaleSisters.url}
-                    alt={featuredTaleSisters.title}
-                    fill
-                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                  />
+        {/* Premium Books Section (right before Featured Tale) */}
+        <section className="py-20 relative overflow-hidden bg-gradient-to-b from-amber-50/40 via-white/60 to-white/30 border-b border-rose-pink/10">
+          <div className="container mx-auto px-6 md:px-12">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+              <div className="space-y-3 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 text-amber-800 text-[10px] font-bold uppercase tracking-[0.25em] border border-amber-300/60">
+                  <Crown className="w-3.5 h-3.5" /> Premium Books Collection
                 </div>
-                <div className="lg:col-span-5 p-8 md:p-16 flex flex-col justify-center space-y-8 bg-white/40 backdrop-blur-md">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-2 text-rose-pink font-bold uppercase tracking-[0.2em] text-xs">
-                      <BookOpen className="w-4 h-4" /> Featured Tale
-                    </div>
-                    <h3 className="font-headline text-4xl md:text-5xl leading-tight text-foreground">
-                      {featuredTaleSisters.title}
-                    </h3>
-                    <p className="text-xl text-muted-foreground italic font-headline leading-relaxed">
-                      {featuredTaleSisters.description}
-                    </p>
-                  </div>
-                  
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <Button className="w-fit bg-rose-pink text-white h-12 rounded-2xl px-8 font-bold uppercase tracking-widest text-xs shadow-lg shadow-rose-pink/20 group/btn">
-                        Read Full Lore <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent className="max-w-4xl p-0 overflow-hidden bg-white/95 backdrop-blur-xl border-none shadow-2xl rounded-[3rem]">
-                      <DialogTitle className="sr-only">{featuredTaleSisters.title}</DialogTitle>
-                      <div className="p-12 md:p-16 overflow-y-auto max-h-[80vh] custom-scrollbar">
-                        <h3 className="font-headline text-5xl mb-8 text-foreground">{featuredTaleSisters.title}</h3>
-                        <div className="whitespace-pre-wrap text-muted-foreground leading-relaxed italic font-headline text-xl">
-                          {`🌹 RoseBella\nkind-hearted, gentle, loving, and deeply adored by everyone.\nBut RoseBella’s younger sister,\n🌙 Lunaria\nwas different.\nLunaria was curious, emotional, independent, and deeply connected to strange things others feared:\ndark forests\nwounded creatures\nforgotten magic\nlonely places\n\nAs a child, Lunaria rescued a tiny black kitten named:\n🖤 Nyx\nThough harmless and affectionate, villagers feared the kitten because of old superstitions.\nLunaria could never understand:\n“Why do people fear things that never hurt anyone?”\nThis slowly became the beginning of her loneliness.\n\nRoseBella always comforted and protected her younger sister.\nThe sisters loved each other deeply.\nThey played beneath silver trees with:\na small deer\ntwo little birds\nmoonflowers\nsongs\nmagical stories\n\nBut while RoseBella was naturally loved by everyone,\nLunaria slowly began feeling emotionally different and misunderstood.\n\nOne day Lunaria discovered an ancient magical book:\n📖 Moonlight Veils\nAt first, the book showed only gentle magic:\nhealing light\nmoonfire\nemotional magic\npeaceful spells\n\nLunaria secretly practiced harmless magic beneath moonlight while Nyx slept beside her.\nBut society feared magic.\nAfter a misunderstanding involving Lunaria healing a wounded deer with magic, villagers began whispering that she was dangerous.\nTheir fear slowly isolated her emotionally.`}
-                        </div>
-                      </div>
-                    </DialogContent>
-                  </Dialog>
-                </div>
+                <h2 className="font-headline text-4xl md:text-5xl text-foreground leading-tight">
+                  Collector <span className="italic text-rose-pink">Premium Books</span>
+                </h2>
+                <p className="text-lg text-muted-foreground font-headline italic">
+                  Keepsake children&apos;s treasuries, inspirational editions, and sweeping fantasy adventures crafted by PETALS Creative Studio.
+                </p>
               </div>
-            </motion.div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  asChild
+                  className="bg-amber-600 text-white hover:bg-amber-700 rounded-full px-7 h-12 text-xs font-bold uppercase tracking-widest shadow-lg shadow-amber-600/20"
+                >
+                  <Link href="/premium-books">
+                    <Crown className="mr-2 w-4 h-4" /> Explore Premium Books Page <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="rounded-full px-6 h-12 border-rose-pink/30 text-rose-pink hover:bg-rose-pink hover:text-white text-xs font-bold uppercase tracking-widest"
+                >
+                  <Link href="/library">
+                    <Library className="mr-2 w-4 h-4" /> My Library
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            {/* Single Featured Collector Premium Book Card */}
+            {PREMIUM_BOOKS[0] && (() => {
+              const book = PREMIUM_BOOKS[0];
+              const bookImg = getBookImage(book.id, book.coverUrl);
+              const amazonAvailable = hasVerifiedAmazonUrl(book.amazonUrl);
+              return (
+                <motion.div
+                  key={`premium-${book.id}`}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="group bg-white/80 backdrop-blur-md rounded-[2.5rem] p-6 md:p-8 border border-amber-200/80 shadow-xl hover:shadow-2xl transition-all duration-500 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+                >
+                  <Link
+                    href={`/books/${book.id}`}
+                    className="md:col-span-5 lg:col-span-4 relative aspect-[3/4] w-full max-w-[320px] mx-auto rounded-2xl overflow-hidden shadow-lg group-hover:scale-[1.02] transition-transform duration-500 block"
+                  >
+                    {bookImg.imageUrl && (
+                      <Image
+                        src={bookImg.imageUrl}
+                        alt={book.title}
+                        fill
+                        className="object-cover"
+                        data-ai-hint={bookImg.imageHint}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+                    <span className="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-amber-500/95 text-white text-[10px] font-bold uppercase tracking-widest shadow-sm flex items-center gap-1">
+                      <Crown className="w-3 h-3" /> Premium Edition
+                    </span>
+                    <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider">
+                      {book.ageGroup}
+                    </span>
+                  </Link>
+
+                  <div className="md:col-span-7 lg:col-span-8 space-y-5 flex flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-widest text-rose-pink">
+                      <span>{book.genre} • {book.pages}</span>
+                      <div className="flex items-center gap-1.5 text-fairy-gold">
+                        <Star className="w-4 h-4 fill-current" />
+                        <span className="text-muted-foreground">{book.rating} Rating</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Link href={`/books/${book.id}`} className="block">
+                        <h3 className="font-headline text-3xl md:text-4xl leading-tight group-hover:text-rose-pink transition-colors text-foreground">
+                          {book.title}
+                        </h3>
+                      </Link>
+                      <p className="text-lg font-headline italic text-rose-pink/85">
+                        {book.subtitle}
+                      </p>
+                    </div>
+
+                    <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                      {book.description}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <SaveToLibraryButton
+                        bookId={book.id}
+                        bookTitle={book.title}
+                        mode="add"
+                        variant="default"
+                        className="rounded-xl shadow-md h-11 px-6 text-xs font-bold uppercase tracking-wider"
+                      />
+                      <Button
+                        asChild
+                        variant="outline"
+                        className="rounded-xl border-amber-500/50 text-amber-800 hover:bg-amber-50 h-11 px-5 text-xs font-bold uppercase tracking-wider"
+                      >
+                        <Link href={`/books/${book.id}`}>
+                          Book Details <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+                        </Link>
+                      </Button>
+                      <BookShareButton
+                        book={book}
+                        imageUrl={bookImg.imageUrl}
+                        variant="icon"
+                        className="h-11 w-11 shrink-0"
+                      />
+                      {amazonAvailable && (
+                        <Button
+                          asChild
+                          variant="outline"
+                          size="icon"
+                          aria-label={`Order ${book.title} on Amazon`}
+                          className="h-11 w-11 shrink-0 border-fairy-gold/50 text-amber-800 hover:bg-fairy-gold/10 rounded-xl"
+                        >
+                          <a href={book.amazonUrl} target="_blank" rel="noopener noreferrer">
+                            <ShoppingBag className="w-4 h-4" />
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })()}
+
+            {/* Below Tag Message: Free Books for Our Littles */}
+            <div className="mt-12 relative overflow-hidden rounded-[2.5rem] bg-gradient-to-r from-[#3B2314] via-[#4A2C1A] to-[#2C1810] p-7 md:p-11 border-2 border-amber-300/70 shadow-2xl shadow-[#2C1810]/30 flex flex-col xl:flex-row items-center justify-between gap-7">
+              <div className="absolute -top-14 -right-14 w-64 h-64 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
+              <div className="relative z-10 flex flex-col items-center xl:items-start text-center xl:text-left gap-3.5">
+                <span className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-300 text-[#2C1810] text-sm md:text-base font-extrabold uppercase tracking-[0.2em] shadow-md">
+                  <Gift className="w-5 h-5" /> Free for Littles
+                </span>
+                <p className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight drop-shadow-sm">
+                  Also,{' '}
+                  <span className="text-amber-200 italic underline decoration-amber-300 decoration-2 underline-offset-4">
+                    Free Books for our littles
+                  </span>{' '}
+                  available — Check out!
+                </p>
+              </div>
+
+              <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 shrink-0">
+                <Button
+                  type="button"
+                  onClick={() => {
+                    setFilter('free');
+                    setSelectedGenre('All');
+                    document.getElementById('book-collection')?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start',
+                    });
+                  }}
+                  className="bg-amber-300 text-[#2C1810] hover:bg-amber-200 rounded-full px-8 h-auto py-4 text-sm md:text-base font-extrabold uppercase tracking-wider shadow-xl transition-transform hover:scale-[1.02]"
+                >
+                  <Gift className="mr-2 w-5 h-5" /> Check Out Free Books ({FREE_BOOKS.length})
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="rounded-full px-7 h-auto py-4 bg-white/10 border-2 border-amber-200/80 text-white hover:bg-amber-200 hover:text-[#2C1810] text-sm md:text-base font-bold uppercase tracking-wider backdrop-blur-sm transition-colors"
+                >
+                  <Link href="/premium-books">
+                    Premium Books Page <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
           </div>
         </section>
 

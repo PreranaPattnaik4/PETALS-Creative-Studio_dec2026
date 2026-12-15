@@ -108,16 +108,16 @@ export function NavBookSearch({
           }}
           placeholder="Search title or genre..."
           aria-label="Search books by title or genre"
-          className="w-full h-9 pl-9 pr-8 rounded-full bg-white/80 hover:bg-white focus:bg-white border border-rose-pink/20 focus:border-rose-pink focus:outline-none focus:ring-2 focus:ring-rose-pink/20 text-xs text-foreground placeholder:text-muted-foreground/75 transition-all shadow-sm"
+          className="w-full h-10 pl-10 pr-9 rounded-full bg-white/80 hover:bg-white focus:bg-white border border-rose-pink/20 focus:border-rose-pink focus:outline-none focus:ring-2 focus:ring-rose-pink/20 text-sm text-foreground placeholder:text-muted-foreground/75 transition-all shadow-sm"
         />
         {query && (
           <button
             type="button"
             onClick={handleClear}
             aria-label="Clear search"
-            className="absolute right-2.5 p-0.5 rounded-full text-muted-foreground hover:text-rose-pink hover:bg-rose-pink/10 transition-colors"
+            className="absolute right-3 p-1 rounded-full text-muted-foreground hover:text-rose-pink hover:bg-rose-pink/10 transition-colors"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         )}
       </form>

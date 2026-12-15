@@ -60,18 +60,18 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Links & Book Search */}
-        <div className="hidden lg:flex items-center gap-3.5 xl:gap-6 min-w-0">
-          <div className="flex items-center gap-3.5 xl:gap-5">
+        <div className="hidden lg:flex items-center gap-4 xl:gap-7 min-w-0">
+          <div className="flex items-center gap-4 xl:gap-6">
             {navLinks.map((link) => (
               <Link 
                 key={link.name} 
                 href={link.href} 
-                className={`whitespace-nowrap text-[13px] xl:text-sm font-bold uppercase tracking-wide xl:tracking-wider hover:text-rose-pink transition-colors flex items-center gap-1.5 ${link.name === 'Creator Studio' || link.name === 'My Library' ? 'text-rose-pink' : 'text-foreground/80'}`}
+                className={`whitespace-nowrap text-sm xl:text-base font-bold uppercase tracking-wide xl:tracking-wider hover:text-rose-pink transition-colors flex items-center gap-1.5 ${link.name === 'Creator Studio' || link.name === 'My Library' ? 'text-rose-pink' : 'text-foreground/85'}`}
               >
-                {link.icon && <link.icon className="w-3.5 h-3.5 xl:w-4 xl:h-4 shrink-0" />}
+                {link.icon && <link.icon className="w-4 h-4 xl:w-4.5 xl:h-4.5 shrink-0" />}
                 {link.name}
                 {link.badge !== undefined && (
-                  <span className="ml-0.5 px-1.5 py-0.5 rounded-full bg-rose-pink/15 text-rose-pink text-[11px] font-bold leading-none">
+                  <span className="ml-1 px-2 py-0.5 rounded-full bg-rose-pink/15 text-rose-pink text-xs font-bold leading-none">
                     {link.badge}
                   </span>
                 )}
@@ -79,38 +79,38 @@ export function Navbar() {
             ))}
           </div>
 
-          <NavBookSearch className="w-36 xl:w-52 shrink-0" />
+          <NavBookSearch className="w-40 xl:w-56 shrink-0" />
           
           {/* Get in Touch Tab with Community & Social Sub-menu */}
           <div className="relative group/contact shrink-0">
-            <Button asChild size="sm" className="bg-rose-pink text-white hover:bg-rose-pink/90 rounded-full px-4 xl:px-5 h-9 xl:h-10 text-xs xl:text-[13px] font-bold uppercase tracking-wider shadow-lg shadow-rose-pink/20 whitespace-nowrap">
+            <Button asChild size="default" className="bg-rose-pink text-white hover:bg-rose-pink/90 rounded-full px-5 xl:px-6 h-10 xl:h-11 text-sm xl:text-base font-extrabold uppercase tracking-wider shadow-lg shadow-rose-pink/20 whitespace-nowrap">
               <Link href="/contact" className="flex items-center gap-1.5">
                 Get in Touch
-                <ChevronDown className="w-3.5 h-3.5 xl:w-4 xl:h-4 opacity-80 transition-transform group-hover/contact:rotate-180" />
+                <ChevronDown className="w-4 h-4 xl:w-4.5 xl:h-4.5 opacity-80 transition-transform group-hover/contact:rotate-180" />
               </Link>
             </Button>
 
-            <div className="invisible opacity-0 translate-y-1 group-hover/contact:visible group-hover/contact:opacity-100 group-hover/contact:translate-y-0 group-focus-within/contact:visible group-focus-within/contact:opacity-100 group-focus-within/contact:translate-y-0 transition-all duration-200 absolute right-0 top-full pt-2.5 w-52 z-50">
-              <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-rose-pink/20 shadow-2xl p-2 space-y-1">
+            <div className="invisible opacity-0 translate-y-1 group-hover/contact:visible group-hover/contact:opacity-100 group-hover/contact:translate-y-0 group-focus-within/contact:visible group-focus-within/contact:opacity-100 group-focus-within/contact:translate-y-0 transition-all duration-200 absolute right-0 top-full pt-2.5 w-56 z-50">
+              <div className="rounded-2xl bg-white/95 backdrop-blur-xl border border-rose-pink/20 shadow-2xl p-2.5 space-y-1">
                 <Link
                   href="/contact"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-foreground hover:bg-rose-pink/10 hover:text-rose-pink transition-colors"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider text-foreground hover:bg-rose-pink/10 hover:text-rose-pink transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-rose-pink" />
+                  <Mail className="w-4 h-4 text-rose-pink" />
                   Contact Us
                 </Link>
                 <Link
                   href="/contact#community"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-foreground hover:bg-rose-pink/10 hover:text-rose-pink transition-colors"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider text-foreground hover:bg-rose-pink/10 hover:text-rose-pink transition-colors"
                 >
-                  <Users className="w-3.5 h-3.5 text-rose-pink" />
+                  <Users className="w-4 h-4 text-rose-pink" />
                   Community
                 </Link>
                 <Link
                   href="/contact#social"
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-foreground hover:bg-rose-pink/10 hover:text-rose-pink transition-colors"
+                  className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-bold uppercase tracking-wider text-foreground hover:bg-rose-pink/10 hover:text-rose-pink transition-colors"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-rose-pink" />
+                  <Share2 className="w-4 h-4 text-rose-pink" />
                   Social Media
                 </Link>
               </div>
@@ -124,17 +124,17 @@ export function Navbar() {
             type="button"
             onClick={handleOpenMobileSearch}
             aria-label="Search books by title or genre"
-            className="w-9 h-9 rounded-full bg-white/70 border border-rose-pink/20 flex items-center justify-center text-rose-pink hover:bg-rose-pink hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full bg-white/70 border border-rose-pink/20 flex items-center justify-center text-rose-pink hover:bg-rose-pink hover:text-white transition-colors"
           >
-            <Search className="w-4 h-4" />
+            <Search className="w-4.5 h-4.5" />
           </button>
           <button
             type="button"
-            className="text-foreground"
+            className="text-foreground p-1"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle navigation menu"
           >
-            {isOpen ? <X /> : <Menu />}
+            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
@@ -161,30 +161,30 @@ export function Navbar() {
                   key={link.name} 
                   href={link.href} 
                   onClick={() => setIsOpen(false)}
-                  className="text-xl font-headline font-bold hover:text-rose-pink flex items-center justify-center gap-2"
+                  className="text-2xl font-headline font-bold hover:text-rose-pink flex items-center justify-center gap-2 py-1"
                 >
                   {link.icon && <link.icon className="w-5 h-5" />}
                   {link.name}
                   {link.badge !== undefined && (
-                    <span className="px-2 py-0.5 rounded-full bg-rose-pink/15 text-rose-pink text-xs font-bold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-rose-pink/15 text-rose-pink text-xs font-bold">
                       {link.badge}
                     </span>
                   )}
                 </Link>
               ))}
-              <div className="flex flex-col gap-2.5 pt-2">
-                <Button asChild size="sm" className="bg-rose-pink text-white rounded-full h-12">
+              <div className="flex flex-col gap-3 pt-2">
+                <Button asChild size="default" className="bg-rose-pink text-white rounded-full h-12 sm:h-14 text-base font-extrabold uppercase tracking-wider">
                   <Link href="/contact" onClick={() => setIsOpen(false)}>Get in Touch</Link>
                 </Button>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Button asChild variant="outline" size="sm" className="border-rose-pink/30 text-rose-pink rounded-full h-10 text-xs">
+                <div className="grid grid-cols-2 gap-3">
+                  <Button asChild variant="outline" size="default" className="border-rose-pink/30 text-rose-pink rounded-full h-11 text-xs sm:text-sm font-bold uppercase tracking-wider">
                     <Link href="/contact#community" onClick={() => setIsOpen(false)}>
-                      <Users className="w-3.5 h-3.5 mr-1.5" /> Community
+                      <Users className="w-4 h-4 mr-1.5" /> Community
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" size="sm" className="border-rose-pink/30 text-rose-pink rounded-full h-10 text-xs">
+                  <Button asChild variant="outline" size="default" className="border-rose-pink/30 text-rose-pink rounded-full h-11 text-xs sm:text-sm font-bold uppercase tracking-wider">
                     <Link href="/contact#social" onClick={() => setIsOpen(false)}>
-                      <Share2 className="w-3.5 h-3.5 mr-1.5" /> Social Media
+                      <Share2 className="w-4 h-4 mr-1.5" /> Social Media
                     </Link>
                   </Button>
                 </div>

@@ -87,12 +87,12 @@ export function SaveToLibraryButton({
         asChild
         variant="default"
         className={cn(
-          'rounded-xl px-4 h-10 text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all whitespace-nowrap',
+          'rounded-xl px-4 h-11 text-xs sm:text-sm font-bold uppercase tracking-wider bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition-all whitespace-nowrap',
           className
         )}
       >
         <Link href="/library">
-          <BookmarkCheck className="mr-1.5 w-3.5 h-3.5 shrink-0" /> In My Library
+          <BookmarkCheck className="mr-1.5 w-4 h-4 shrink-0" /> In My Library
         </Link>
       </Button>
     );
@@ -104,7 +104,7 @@ export function SaveToLibraryButton({
       variant={saved ? 'default' : variant}
       onClick={handleClick}
       className={cn(
-        'rounded-full px-6 h-12 text-xs font-bold uppercase tracking-widest transition-all whitespace-nowrap',
+        'rounded-full px-6 sm:px-8 h-12 sm:h-13 text-xs sm:text-sm font-bold uppercase tracking-widest transition-all whitespace-nowrap',
         saved
           ? 'bg-rose-pink text-white hover:bg-rose-pink/90 shadow-lg shadow-rose-pink/20'
           : variant === 'default'
@@ -115,11 +115,11 @@ export function SaveToLibraryButton({
     >
       {saved ? (
         <>
-          <BookmarkCheck className="mr-1.5 w-4 h-4 shrink-0" /> In My Library
+          <BookmarkCheck className="mr-2 w-4 h-4 shrink-0" /> In My Library
         </>
       ) : (
         <>
-          <Bookmark className="mr-1.5 w-4 h-4 shrink-0" /> Add to My Library
+          <Bookmark className="mr-2 w-4 h-4 shrink-0" /> Add to My Library
         </>
       )}
     </Button>

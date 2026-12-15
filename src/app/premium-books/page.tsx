@@ -233,7 +233,7 @@ export default function PremiumBooksPage() {
             <Button
               asChild
               variant="ghost"
-              className="rounded-full text-rose-pink hover:bg-rose-pink/10 hover:text-rose-pink px-5 text-xs font-bold uppercase tracking-widest"
+              className="rounded-full text-rose-pink hover:bg-rose-pink/10 hover:text-rose-pink px-5 h-11 text-sm font-bold uppercase tracking-wider"
             >
               <Link href="/books">
                 <ArrowLeft className="mr-2 w-4 h-4" /> Back to All Books
@@ -244,7 +244,7 @@ export default function PremiumBooksPage() {
               <Button
                 type="button"
                 onClick={() => setMobileDrawerOpen(true)}
-                className="lg:hidden rounded-full bg-[#4A2C1A] text-amber-100 hover:bg-[#3B2314] px-5 h-10 text-xs font-bold uppercase tracking-widest shadow-md"
+                className="lg:hidden rounded-full bg-[#4A2C1A] text-amber-100 hover:bg-[#3B2314] px-6 h-11 text-sm font-bold uppercase tracking-wider shadow-md"
               >
                 <Menu className="w-4 h-4 mr-2" /> Categories
               </Button>
@@ -252,7 +252,7 @@ export default function PremiumBooksPage() {
               <Button
                 asChild
                 variant="outline"
-                className="rounded-full border-rose-pink/30 text-rose-pink hover:bg-rose-pink hover:text-white px-6 h-10 text-xs font-bold uppercase tracking-widest"
+                className="rounded-full border-rose-pink/30 text-rose-pink hover:bg-rose-pink hover:text-white px-6 h-11 text-sm font-bold uppercase tracking-wider"
               >
                 <Link href="/library">
                   <Library className="mr-2 w-4 h-4" /> My Library
@@ -266,24 +266,24 @@ export default function PremiumBooksPage() {
             {/* Desktop Left Sidebar (260px) */}
             <aside className="hidden lg:block lg:col-span-3 sticky top-28 bg-[#FAF6F0] border border-[#E4DCD0] rounded-[2rem] p-5 shadow-xl space-y-6">
               <div className="flex items-center gap-2.5 pb-4 border-b border-[#E4DCD0]">
-                <BookMarked className="w-5 h-5 text-[#5A4A3A]" />
-                <h3 className="font-headline text-base font-bold text-[#2C241D] tracking-wide">
+                <BookMarked className="w-6 h-6 text-[#5A4A3A]" />
+                <h3 className="font-headline text-lg xl:text-xl font-bold text-[#2C241D] tracking-wide">
                   EXPLORE BOOKS
                 </h3>
               </div>
 
-              <div className="space-y-3 text-xs font-bold">
+              <div className="space-y-3.5 text-sm font-bold">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("ALL BOOKS")}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl uppercase tracking-wider transition-all flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-3 rounded-xl uppercase tracking-wider transition-all flex items-center justify-between ${
                     selectedCategory === "ALL BOOKS"
                       ? "bg-[#4A2C1A] text-amber-100 shadow-md font-extrabold"
                       : "text-[#5A4A3A] hover:bg-[#EAE0D0]/70"
                   }`}
                 >
-                  <span>ALL BOOKS</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] ${selectedCategory === "ALL BOOKS" ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#5A4A3A]"}`}>
+                  <span className="text-sm font-bold">ALL BOOKS</span>
+                  <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${selectedCategory === "ALL BOOKS" ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#5A4A3A]"}`}>
                     {PREMIUM_BOOKS.length}
                   </span>
                 </button>
@@ -291,20 +291,20 @@ export default function PremiumBooksPage() {
                 {CATEGORY_GROUPS.map((group) => {
                   const isExpanded = expandedGroups[group.title] ?? true;
                   return (
-                    <div key={group.title} className="space-y-1.5 pt-2">
-                      <div className="flex items-center justify-between px-2 py-1 text-[11px] font-extrabold uppercase tracking-widest text-[#7A6A5A]">
+                    <div key={group.title} className="space-y-2 pt-2">
+                      <div className="flex items-center justify-between px-2 py-1 text-xs xl:text-sm font-extrabold uppercase tracking-wider text-[#7A6A5A]">
                         <button
                           type="button"
                           onClick={() => toggleGroup(group.title)}
-                          className="flex items-center gap-1.5 hover:text-[#2C241D] text-left flex-1"
+                          className="flex items-center gap-2 hover:text-[#2C241D] text-left flex-1"
                         >
-                          <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
+                          <ChevronDown className={`w-4 h-4 transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
                           <span className="truncate">{group.title}</span>
                         </button>
                       </div>
 
                       {isExpanded && (
-                        <div className="space-y-1 pl-2 border-l-2 border-[#E4DCD0] ml-1">
+                        <div className="space-y-1.5 pl-2.5 border-l-2 border-[#E4DCD0] ml-1.5">
                           {group.subcategories.map((sub) => {
                             const active = selectedCategory === sub;
                             const count = getCountForCategory(sub);
@@ -313,14 +313,14 @@ export default function PremiumBooksPage() {
                                 key={sub}
                                 type="button"
                                 onClick={() => setSelectedCategory(sub)}
-                                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-all flex items-center justify-between ${
+                                className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold tracking-wide transition-all flex items-center justify-between ${
                                   active
                                     ? "bg-[#4A2C1A] text-amber-100 font-bold shadow-sm"
                                     : "text-[#5A4A3A] hover:bg-[#EAE0D0]/60"
                                 }`}
                               >
                                 <span className="truncate">{sub}</span>
-                                <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${active ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#7A6A5A]"}`}>
+                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${active ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#7A6A5A]"}`}>
                                   {count}
                                 </span>
                               </button>
@@ -351,8 +351,8 @@ export default function PremiumBooksPage() {
                   >
                     <div className="flex items-center justify-between pb-4 border-b border-[#E4DCD0]">
                       <div className="flex items-center gap-2">
-                        <BookMarked className="w-5 h-5 text-[#5A4A3A]" />
-                        <h3 className="font-headline text-lg font-bold text-[#2C241D]">
+                        <BookMarked className="w-6 h-6 text-[#5A4A3A]" />
+                        <h3 className="font-headline text-xl font-bold text-[#2C241D]">
                           EXPLORE BOOKS
                         </h3>
                       </div>
@@ -365,31 +365,31 @@ export default function PremiumBooksPage() {
                       </button>
                     </div>
 
-                    <div className="space-y-4 text-xs font-bold">
+                    <div className="space-y-4 text-sm font-bold">
                       <button
                         type="button"
                         onClick={() => {
                           setSelectedCategory("ALL BOOKS");
                           setMobileDrawerOpen(false);
                         }}
-                        className={`w-full text-left px-4 py-3 rounded-xl uppercase tracking-wider transition-all flex items-center justify-between ${
+                        className={`w-full text-left px-4 py-3.5 rounded-xl uppercase tracking-wider transition-all flex items-center justify-between ${
                           selectedCategory === "ALL BOOKS"
                             ? "bg-[#4A2C1A] text-amber-100 shadow-md font-extrabold"
                             : "text-[#5A4A3A] hover:bg-[#EAE0D0]/70"
                         }`}
                       >
-                        <span>ALL BOOKS</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] ${selectedCategory === "ALL BOOKS" ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#5A4A3A]"}`}>
+                        <span className="text-sm font-bold">ALL BOOKS</span>
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${selectedCategory === "ALL BOOKS" ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#5A4A3A]"}`}>
                           {PREMIUM_BOOKS.length}
                         </span>
                       </button>
 
                       {CATEGORY_GROUPS.map((group) => (
-                        <div key={group.title} className="space-y-1.5 pt-2">
-                          <div className="px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-[#7A6A5A]">
+                        <div key={group.title} className="space-y-2 pt-2">
+                          <div className="px-3 py-1.5 text-xs xl:text-sm font-extrabold uppercase tracking-wider text-[#7A6A5A]">
                             {group.title}
                           </div>
-                          <div className="space-y-1 pl-3 border-l-2 border-[#E4DCD0] ml-2">
+                          <div className="space-y-1.5 pl-3 border-l-2 border-[#E4DCD0] ml-2">
                             {group.subcategories.map((sub) => {
                               const active = selectedCategory === sub;
                               const count = getCountForCategory(sub);
@@ -401,14 +401,14 @@ export default function PremiumBooksPage() {
                                     setSelectedCategory(sub);
                                     setMobileDrawerOpen(false);
                                   }}
-                                  className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium tracking-wide transition-all flex items-center justify-between ${
+                                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold tracking-wide transition-all flex items-center justify-between ${
                                     active
                                       ? "bg-[#4A2C1A] text-amber-100 font-bold shadow-sm"
                                       : "text-[#5A4A3A] hover:bg-[#EAE0D0]/60"
                                   }`}
                                 >
                                   <span className="truncate">{sub}</span>
-                                  <span className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${active ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#7A6A5A]"}`}>
+                                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${active ? "bg-amber-300 text-[#2C1810]" : "bg-[#EAE0D0] text-[#7A6A5A]"}`}>
                                     {count}
                                   </span>
                                 </button>
@@ -529,11 +529,11 @@ export default function PremiumBooksPage() {
 
                           <div className="space-y-1">
                             <Link href={`/books/${book.id}`} className="block">
-                              <h2 className="font-headline text-xl leading-tight group-hover:text-rose-pink transition-colors text-foreground">
+                              <h2 className="font-headline text-2xl font-bold leading-tight group-hover:text-rose-pink transition-colors text-foreground">
                                 {book.title}
                               </h2>
                             </Link>
-                            <p className="text-xs font-headline italic text-rose-pink/80">
+                            <p className="text-xs sm:text-sm font-headline italic text-rose-pink/80">
                               {book.subtitle} • {book.ageGroup}
                             </p>
                           </div>
@@ -542,20 +542,20 @@ export default function PremiumBooksPage() {
                             {book.description}
                           </p>
 
-                          <div className="space-y-2 pt-3 border-t border-rose-pink/10">
+                          <div className="space-y-2.5 pt-3 border-t border-rose-pink/10">
                             <div className="flex items-center gap-2">
                               <SaveToLibraryButton
                                 bookId={book.id}
                                 bookTitle={book.title}
                                 mode="add"
                                 variant="default"
-                                className="flex-1 rounded-xl shadow-md h-10 px-3 text-[11px] font-bold uppercase tracking-wider"
+                                className="flex-1 rounded-xl shadow-md h-11 px-4 text-xs sm:text-sm font-bold uppercase tracking-wider"
                               />
                               <BookShareButton
                                 book={book}
                                 imageUrl={bookImg.imageUrl}
                                 variant="icon"
-                                className="h-10 w-10 shrink-0"
+                                className="h-11 w-11 shrink-0"
                               />
                               {amazonAvailable && (
                                 <Button
@@ -563,7 +563,7 @@ export default function PremiumBooksPage() {
                                   variant="outline"
                                   size="icon"
                                   aria-label={`Order ${book.title} on Amazon`}
-                                  className="h-10 w-10 shrink-0 border-amber-400 text-amber-800 hover:bg-amber-50 rounded-xl"
+                                  className="h-11 w-11 shrink-0 border-amber-400 text-amber-800 hover:bg-amber-50 rounded-xl"
                                 >
                                   <a
                                     href={book.amazonUrl}
@@ -579,10 +579,10 @@ export default function PremiumBooksPage() {
                             <Button
                               asChild
                               variant="ghost"
-                              className="w-full h-9 rounded-xl text-rose-pink hover:bg-rose-pink/10 text-[11px] font-bold uppercase tracking-widest"
+                              className="w-full h-10 rounded-xl text-rose-pink hover:bg-rose-pink/10 text-xs sm:text-sm font-bold uppercase tracking-wider"
                             >
                               <Link href={`/books/${book.id}`}>
-                                <Sparkles className="mr-1.5 w-3.5 h-3.5" /> Read Synopsis &amp; Details
+                                <Sparkles className="mr-1.5 w-4 h-4" /> Read Synopsis &amp; Details
                               </Link>
                             </Button>
                           </div>
@@ -617,20 +617,20 @@ export default function PremiumBooksPage() {
                 </div>
                 <div className="lg:col-span-5 p-8 md:p-16 flex flex-col justify-center space-y-8 bg-white/40 backdrop-blur-md">
                   <div className="space-y-4">
-                    <div className="flex items-center gap-2 text-rose-pink font-bold uppercase tracking-[0.2em] text-xs">
+                    <div className="flex items-center gap-2 text-rose-pink font-bold uppercase tracking-[0.2em] text-xs sm:text-sm">
                       <BookOpen className="w-4 h-4" /> Featured Tale
                     </div>
-                    <h2 className="font-headline text-4xl md:text-5xl leading-tight text-foreground">
+                    <h2 className="font-headline text-4xl md:text-5xl lg:text-6xl leading-tight text-foreground font-bold">
                       {featuredTaleSisters.title}
                     </h2>
-                    <p className="text-xl text-muted-foreground italic font-headline leading-relaxed">
+                    <p className="text-xl md:text-2xl text-muted-foreground italic font-headline leading-relaxed">
                       {featuredTaleSisters.description}
                     </p>
                   </div>
 
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button className="w-fit bg-rose-pink text-white h-12 rounded-2xl px-8 font-bold uppercase tracking-widest text-xs shadow-lg shadow-rose-pink/20 group/btn">
+                      <Button className="w-fit bg-rose-pink text-white h-13 rounded-2xl px-9 font-bold uppercase tracking-wider text-sm md:text-base shadow-lg shadow-rose-pink/20 group/btn">
                         Read Full Lore <ArrowRight className="ml-2 w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </Button>
                     </DialogTrigger>
